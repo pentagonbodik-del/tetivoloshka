@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TETI VOLOSHKA — Авторські вироби з ручною вишивкою</title>
+  <!-- Підключення Google Fonts (Inter) з повною підтримкою української кирилиці -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Підключення Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Налаштування дизайн-токенів Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#050505',
+              darkCard: '#141414',
+              light: '#FAF8F5',
+              beige: '#EFECE6',
+              beigeHover: '#E5E0D7',
+              red: '#B91C1C',
+              redHover: '#991B1B',
+              ink: '#141414',
+              muted: '#595959',
+              grayLight: '#B8B8B8',
+            }
+          },
+          fontFamily: {
+            sans: ['Manrope', 'system-ui', 'sans-serif'],
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #141414;
+      font-family: 'Manrope', system-ui, sans-serif;
+      overflow-x: hidden;
+      letter-spacing: 0;
+      line-height: 1.6;
+      font-variant-numeric: lining-nums;
+      font-feature-settings: 'lnum' 1;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Заголовки — елегантна антиква Playfair Display (підтримує кирилицю) */
+    h1, h2, h3, .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+      letter-spacing: -0.005em;
+    }
+    h1.font-display, h2.font-display { line-height: 1.15; }
+    h2.uppercase { letter-spacing: 0.02em; }
+
+    /* Виразний фон блоку «Про бренд»: теплий беж із ледь помітним хрестиковим візерунком */
+    .about-bg {
+      background-color: #EADFCF;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M11 11l6 6M17 11l-6 6' stroke='%23B91C1C' stroke-opacity='.13' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, #EFE6D8 0%, #E6D9C6 100%);
+    }
+
+    /* Приховування стандартного скролбару для мобільного слайдера каталогу */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Анімація появи модального вікна */
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.96) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    .modal-animate {
+      animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Анімація тост-повідомлення */
+    @keyframes toastSlideUp {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 20px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+    .toast-animate {
+      animation: toastSlideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-red selection:text-white">
+
+  <!-- =====================================================================
+       МОБІЛЬНЕ БОКОВЕ МЕНЮ (З'ЯВЛЯЄТЬСЯ З ЛІВОЇ ЧАСТИНИ ЕКРАНА)
+  ====================================================================== -->
+  <div id="mobileMenuOverlay" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs opacity-0 pointer-events-none transition-opacity duration-300 md:hidden" aria-hidden="true"></div>
+
+  <aside id="mobileDrawer" class="fixed top-0 left-0 bottom-0 z-50 w-[82%] max-w-[320px] bg-brand-dark text-white transform -translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between p-6 border-r border-white/10 md:hidden" aria-label="Мобільна навігація">
+    <div>
+      <!-- Верхня панель бургер-меню -->
+      <div class="flex items-center justify-between pb-6 border-b border-white/10">
+        <a href="#home" class="mobile-nav-link inline-flex items-center shrink-0">
+          <img
+            src="https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943036/logo.png"
+            alt="TETI VOLOSHKA"
+            class="h-14 w-auto object-contain"
+          />
+        </a>
+        <button id="closeMobileMenuBtn" type="button" class="p-2.5 -mr-2 text-white/80 hover:text-white rounded-lg hover:bg-white/10 transition" aria-label="Закрити меню">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Пункти меню -->
+      <nav class="mt-8 flex flex-col space-y-2">
+        <a href="#home" class="mobile-nav-link py-3 px-3 rounded-lg text-base font-medium text-white/90 hover:text-white hover:bg-white/5 transition">Головна</a>
+        <a href="#features" class="mobile-nav-link py-3 px-3 rounded-lg text-base font-medium text-white/90 hover:text-white hover:bg-white/5 transition">Особливості</a>
+        <a href="#catalog" class="mobile-nav-link py-3 px-3 rounded-lg text-base font-medium text-white/90 hover:text-white hover:bg-white/5 transition">Каталог</a>
+        <a href="#care" class="mobile-nav-link py-3 px-3 rounded-lg text-base font-medium text-white/90 hover:text-white hover:bg-white/5 transition">Догляд</a>
+        <a href="#about" class="mobile-nav-link py-3 px-3 rounded-lg text-base font-medium text-white/90 hover:text-white hover:bg-white/5 transition">Про бренд</a>
+        <a href="#contacts" class="mobile-nav-link py-3 px-3 rounded-lg text-base font-medium text-white/90 hover:text-white hover:bg-white/5 transition">Контакти</a>
+      </nav>
+    </div>
+
+    <!-- Нижня частина мобільного меню: телефон та Instagram -->
+    <div class="pt-6 border-t border-white/10 space-y-4">
+      <div>
+        <button type="button" data-phone-toggle aria-controls="drawerPhonePanel" aria-expanded="false" class="w-full flex items-center justify-center gap-2.5 py-3 px-4 rounded-lg border border-white/20 text-white text-sm font-medium hover:bg-white/5 transition">
+          <svg class="w-4 h-4 text-brand-red" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.05 5A5 5 0 0 1 19 8.95M15.05 1A9 9 0 0 1 23 8.94M21 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 21 16.92z" />
+          </svg>
+          <span>Показати номер телефону</span>
+        </button>
+        <div id="drawerPhonePanel" data-phone-panel data-phone-inline class="hidden mt-2 rounded-lg bg-white/5 border border-white/10 p-4 text-center">
+          <a href="tel:+380985789846" class="block text-lg font-semibold text-white hover:text-brand-red transition">+380 98 578 98 46</a>
+          <button type="button" data-copy-phone class="mt-2 text-xs font-medium text-white/70 hover:text-white underline underline-offset-4 transition">Копіювати номер</button>
+        </div>
+      </div>
+      <a href="https://www.instagram.com/tetivoloshka_uafashion/" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-lg bg-brand-red hover:bg-brand-redHover text-white text-sm font-medium transition">
+        <span>Написати в Instagram</span>
+        <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8.5M17 7V15.5" />
+        </svg>
+      </a>
+    </div>
+  </aside>
+
+
+  <!-- =====================================================================
+       СЕКЦІЯ 1: HERO / ГОЛОВНИЙ ЕКРАН (#0A0A0A)
+  ====================================================================== -->
+ <section id="home" class="relative min-h-screen bg-brand-dark text-white flex flex-col justify-between overflow-hidden">
+  <!-- Центральне фонове фото моделі в чорному вбранні з червоно-білим поясом і китицями -->
+  <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+    <div class="relative w-full max-w-[680px] h-full flex items-center justify-center">
+  <img
+    src="https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943034/002.png"
+    alt="Модель у чорному вбранні з вишитим поясом та червоними китицями"
+    onerror="this.src='https://placehold.co/700x900/0A0A0A/FAF8F5?text=TETI+VOLOSHKA'"
+    class="w-full h-full object-cover object-top"
+  />
+  <!-- Плавне розчинення країв у фон brand-dark -->
+  <div class="hidden sm:block absolute inset-y-0 left-0 w-44 bg-gradient-to-r from-brand-dark via-brand-dark/70 to-transparent"></div>
+  <div class="hidden sm:block absolute inset-y-0 right-0 w-52 bg-gradient-to-l from-brand-dark via-brand-dark/80 to-transparent"></div>
+  <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-brand-dark via-brand-dark/50 to-transparent"></div>
+</div>
+      <div class="hidden sm:block absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-brand-dark/80 to-transparent"></div>
+      <div class="hidden sm:block absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-brand-dark/80 to-transparent"></div>
+  </div>
+
+    <!-- Шапка сайту (Header) -->
+    <header class="relative z-20 w-full max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 pt-6 pb-4 flex items-center justify-between">
+      <!-- Ліва частина: Бургер на мобільних + Логотип TV. -->
+      <div class="flex items-center gap-3">
+        <button id="openMobileMenuBtn" type="button" class="md:hidden p-2.5 -ml-2.5 text-white hover:bg-white/10 rounded-lg transition" aria-label="Відкрити меню">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h12" />
+          </svg>
+        </button>
+
+        <a href="#home" class="inline-flex items-center shrink-0 select-none">
+          <img
+            src="https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943036/logo.png"
+            alt="TETI VOLOSHKA"
+           class="h-14 w-auto object-contain"
+          />
+        </a>
+      </div>
+
+      <!-- Десктопна навігація по центру -->
+      <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-[14px] font-normal text-white/85">
+        <a href="#home" class="hover:text-white transition">Головна</a>
+        <a href="#features" class="hover:text-white transition">Особливості</a>
+        <a href="#catalog" class="hover:text-white transition">Каталог</a>
+        <a href="#care" class="hover:text-white transition">Догляд</a>
+        <a href="#about" class="hover:text-white transition">Про бренд</a>
+        <a href="#contacts" class="hover:text-white transition">Контакти</a>
+      </nav>
+
+      <!-- Телефон праворуч: іконка, що розкриває номер -->
+      <div class="relative">
+        <button type="button" data-phone-toggle aria-controls="headerPhonePanel" aria-expanded="false" aria-label="Показати номер телефону" class="w-10 h-10 rounded-full bg-brand-red hover:bg-brand-redHover shadow-lg shadow-brand-red/30 flex items-center justify-center text-white transition active:scale-95">
+          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.05 5A5 5 0 0 1 19 8.95M15.05 1A9 9 0 0 1 23 8.94M21 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 21 16.92z" />
+          </svg>
+        </button>
+        <div id="headerPhonePanel" data-phone-panel class="modal-animate hidden absolute right-0 top-full mt-3 z-30 w-max max-w-[86vw] rounded-xl bg-white text-brand-ink shadow-2xl border border-black/5 p-4">
+          <span class="block text-[11px] font-medium uppercase tracking-wider text-brand-muted">Телефон</span>
+          <a href="tel:+380985789846" class="mt-1 block text-lg font-semibold tracking-tight hover:text-brand-red transition">+380 98 578 98 46</a>
+          <div class="mt-3 flex items-center gap-2">
+            <a href="tel:+380985789846" class="flex-1 text-center bg-brand-red hover:bg-brand-redHover text-white text-xs font-medium px-3.5 py-2.5 rounded-md transition">Зателефонувати</a>
+            <button type="button" data-copy-phone class="text-xs font-medium px-3.5 py-2.5 rounded-md border border-black/15 hover:bg-brand-beige transition">Копіювати</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Контент Hero (зліва знизу) -->
+    <div class="relative z-10 w-full max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 pb-12 sm:pb-16 lg:pb-20 pt-36 sm:pt-48">
+      <div class="max-w-[540px]">
+        <h1 class="font-display font-semibold text-4xl sm:text-5xl lg:text-[54px] leading-[1.08] text-white">
+          Кожен виріб — це окрема історія
+        </h1>
+        <p class="mt-4 text-sm sm:text-base text-brand-grayLight leading-relaxed max-w-[390px]">
+          у якій традиційні мотиви зустрічаються із сучасним дизайном.
+        </p>
+
+        <!-- Кнопка переходу в каталог -->
+        <div class="mt-7">
+          <a href="#catalog" class="group inline-flex items-center justify-center gap-2.5 bg-brand-red hover:bg-brand-redHover text-white text-sm font-medium px-6 py-3.5 rounded-md transition shadow-lg shadow-brand-red/20">
+            <span>Переглянути каталог</span>
+            <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8.5M17 7V15.5" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Слоган з авторською векторною квіткою-волошкою -->
+        <div class="mt-6 flex items-center gap-2.5 text-xs text-brand-grayLight">
+          <svg class="w-4 h-4 text-brand-red shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5c1.6 2.8 1.6 5.6 0 8.5-1.6-2.9-1.6-5.7 0-8.5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 12c2.9-1.6 5.7-1.6 8.5 0-2.8 1.6-5.6 1.6-8.5 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 12c1.6 2.8 1.6 5.6 0 8.5-1.6-2.9-1.6-5.7 0-8.5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 12c-2.9-1.6-5.7-1.6-8.5 0 2.8 1.6 5.6 1.6 8.5 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.3 6.3c3.1.5 5.1 2.5 5.7 5.7-3.2-.6-5.2-2.6-5.7-5.7z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.7 6.3c-.5 3.1-2.5 5.1-5.7 5.7.6-3.2 2.6-5.2 5.7-5.7z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.7 17.7c-3.1-.5-5.1-2.5-5.7-5.7 3.2.6 5.2 2.6 5.7 5.7z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.3 17.7c.5-3.1 2.5-5.1 5.7-5.7-.6 3.2-2.6 5.2-5.7 5.7z" />
+            <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none" />
+          </svg>
+          <span>Створено вручну. Носиться зі змістом.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================================
+       СЕКЦІЯ 2: ОСОБЛИВОСТІ / ПЕРЕВАГИ (#FAF8F5)
+  ====================================================================== -->
+  <section id="features" class="bg-brand-light text-brand-ink pt-20 sm:pt-28 pb-16 sm:pb-24">
+    <div class="w-full max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+      <!-- Верхня шапка секції -->
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
+        <div>
+          <span class="block text-xs sm:text-sm font-medium text-brand-red tracking-wide">
+            Краса — в деталях
+          </span>
+          <h2 class="mt-2 font-display font-semibold text-3xl sm:text-4xl lg:text-[42px] uppercase text-brand-ink leading-[1.12]">
+            БІЛЬШЕ, НІЖ АКСЕСУАР
+          </h2>
+        </div>
+
+        <p class="text-sm text-brand-muted max-w-[340px] leading-relaxed lg:mt-1">
+          Речі з характером, продумані до дрібниць — від першого стібка до останньої китиці.
+        </p>
+      </div>
+
+<!-- Сітка з 4 карток (01–04) без нижніх плашок і хвилі -->
+      <div class="mt-12 sm:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Картка 01 -->
+        <article class="group rounded-md bg-brand-beige p-6 flex flex-col justify-between min-h-[260px] shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+          <div>
+            <div class="flex items-center justify-between">
+              <svg class="w-4 h-4 text-brand-red transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5c1.6 2.8 1.6 5.6 0 8.5-1.6-2.9-1.6-5.7 0-8.5z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 12c2.9-1.6 5.7-1.6 8.5 0-2.8 1.6-5.6 1.6-8.5 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 12c1.6 2.8 1.6 5.6 0 8.5-1.6-2.9-1.6-5.7 0-8.5z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 12c-2.9-1.6-5.7-1.6-8.5 0 2.8 1.6 5.6 1.6 8.5 0z" />
+                <circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none" />
+              </svg>
+              <span class="text-xs font-medium text-brand-muted">01</span>
+            </div>
+            <h3 class="mt-5 font-display font-semibold text-xl text-brand-ink leading-snug">
+              Авторська ручна робота
+            </h3>
+            <p class="mt-2.5 text-sm text-brand-muted leading-relaxed">
+              Кожен візерунок, стібок і китиця виконані вручну з турботою про найдрібніші деталі.
+            </p>
+          </div>
+        </article>
+
+        <!-- Картка 02 -->
+        <article class="group rounded-md bg-brand-beige p-6 flex flex-col justify-between min-h-[260px] shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+          <div>
+            <div class="flex items-center justify-between">
+              <svg class="w-4 h-4 text-brand-red transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <circle cx="6" cy="6" r="3" />
+                <circle cx="6" cy="18" r="3" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12" />
+              </svg>
+              <span class="text-xs font-medium text-brand-muted">02</span>
+            </div>
+            <h3 class="mt-5 font-display font-semibold text-xl text-brand-ink leading-snug">
+              Переосмислена спадщина
+            </h3>
+            <p class="mt-2.5 text-sm text-brand-muted leading-relaxed">
+              Поєдную традиційну українську вишивку із сучасними формами, де кожен стібок і китиця мають значення.
+            </p>
+          </div>
+        </article>
+
+        <!-- Картка 03 -->
+        <article class="group rounded-md bg-brand-beige p-6 flex flex-col justify-between min-h-[260px] shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+          <div>
+            <div class="flex items-center justify-between">
+              <svg class="w-4 h-4 text-brand-red transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z" />
+              </svg>
+              <span class="text-xs font-medium text-brand-muted">03</span>
+            </div>
+            <h3 class="mt-5 font-display font-semibold text-xl text-brand-ink leading-snug">
+              Якісні матеріали
+            </h3>
+            <p class="mt-2.5 text-sm text-brand-muted leading-relaxed">
+              Обираю щільні тканини, надійні нитки та фурнітуру, щоб виріб залишався охайним і цілісним роками.
+            </p>
+          </div>
+        </article>
+
+        <!-- Картка 04 -->
+        <article class="group rounded-md bg-brand-beige p-6 flex flex-col justify-between min-h-[260px] shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+          <div>
+            <div class="flex items-center justify-between">
+              <svg class="w-4 h-4 text-brand-red transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 20.25s-7.25-4.54-7.25-10.35A4.25 4.25 0 0 1 12 6.5a4.25 4.25 0 0 1 7.25 3.4c0 5.81-7.25 10.35-7.25 10.35z" />
+              </svg>
+              <span class="text-xs font-medium text-brand-muted">04</span>
+            </div>
+            <h3 class="mt-5 font-display font-semibold text-xl text-brand-ink leading-snug">
+              Створено саме для вас
+            </h3>
+            <p class="mt-2.5 text-sm text-brand-muted leading-relaxed">
+              Адаптую посадку, довжину й палітру кольорів під твої параметри та настрій.
+            </p>
+          </div>
+        </article>
+      </div><!-- Тонка роздільна лінія -->
+      <div class="mt-16 sm:mt-24 border-t border-black/10"></div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================================
+       СЕКЦІЯ 3: КАТАЛОГ ВИРОБІВ (18 ПОЗИЦІЙ, МОБІЛЬНИЙ СЛАЙДЕР ПО 2 КОЛОНКИ × 3 РЯДКИ = 6 ТОВАРІВ НА СЛАЙД)
+  ====================================================================== -->
+  <section id="catalog" class="bg-brand-light text-brand-ink py-8 sm:py-12">
+    <div class="w-full max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+      <!-- Шапка каталогу -->
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <span class="block text-xs font-medium uppercase tracking-wider text-brand-red">
+            КАТАЛОГ
+          </span>
+          <h2 class="mt-2 font-display font-semibold text-3xl sm:text-4xl lg:text-[42px] uppercase text-brand-ink leading-[1.12]">
+            МОЇ ВИРОБИ
+          </h2>
+        </div>
+
+        <!-- Мобільні кнопки прогортування слайдів каталогу (видимі лише на екранах < 768px) -->
+        <div class="flex md:hidden items-center gap-2">
+          <button id="catalogPrevBtn" type="button" class="group w-10 h-10 rounded-full border border-black/15 bg-white flex items-center justify-center text-brand-ink hover:bg-brand-beige active:scale-95 transition disabled:opacity-35" aria-label="Попередні товари">
+            <svg class="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M11 6l-6 6 6 6" />
+            </svg>
+          </button>
+          <button id="catalogNextBtn" type="button" class="group w-10 h-10 rounded-full border border-black/15 bg-white flex items-center justify-center text-brand-ink hover:bg-brand-beige active:scale-95 transition disabled:opacity-35" aria-label="Наступні товари">
+            <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Контейнер каталогу:
+           - На десктопі (>= 768px): сітка 3 колонки × 6 рядів (усі 18 товарів)
+           - На мобільному (< 768px): горизонтальний scroll-snap слайдер, де кожен слайд має 2 колонки × 3 рядки (6 товарів) -->
+      <div
+        id="catalogGrid"
+        class="mt-8 sm:mt-10 flex md:grid md:grid-cols-3 gap-x-6 gap-y-10 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar scroll-smooth"
+      >
+        <!-- Картки рендеряться динамічно через JavaScript з масиву PRODUCTS -->
+      </div>
+
+      <!-- Індикатори сторінок (крапки) для мобільного свайп-каталогу (3 слайди по 6 товарів = 18) -->
+      <div id="catalogDots" class="mt-6 flex md:hidden items-center justify-center gap-2.5">
+        <button type="button" data-slide="0" class="catalog-dot w-6 h-2 rounded-full bg-brand-red transition-all" aria-label="Сторінка каталогу 1"></button>
+        <button type="button" data-slide="1" class="catalog-dot w-2 h-2 rounded-full bg-black/20 transition-all" aria-label="Сторінка каталогу 2"></button>
+        <button type="button" data-slide="2" class="catalog-dot w-2 h-2 rounded-full bg-black/20 transition-all" aria-label="Сторінка каталогу 3"></button>
+      </div>
+
+      <!-- Червона кнопка під каталогом -->
+      <div class="mt-12 sm:mt-16 flex justify-center">
+        <a
+          href="https://www.instagram.com/tetivoloshka_uafashion/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group inline-flex items-center justify-center gap-2.5 bg-brand-red hover:bg-brand-redHover text-white text-xs sm:text-sm font-medium px-7 py-3.5 rounded-md transition shadow-md shadow-brand-red/15"
+        >
+          <span>Замовити індивідуально</span>
+          <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8.5M17 7V15.5" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Тонка роздільна лінія -->
+      <div class="mt-16 sm:mt-24 border-t border-black/10"></div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================================
+       СЕКЦІЯ 4: ДОГЛЯД ЗА ВИРОБАМИ (#FAF8F5)
+  ====================================================================== -->
+  <section id="care" class="bg-brand-light text-brand-ink py-12 sm:py-20 sm:pb-24">
+    <div class="w-full max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+      <!-- Шапка секції -->
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5">
+        <div>
+          <span class="block text-xs font-medium uppercase tracking-wider text-brand-red">
+            ДОГЛЯД
+          </span>
+          <h2 class="mt-2 font-display font-semibold text-3xl sm:text-4xl lg:text-[42px] uppercase text-brand-ink leading-[1.12]">
+            ДОГЛЯД ЗА ВИРОБАМИ
+          </h2>
+        </div>
+
+        <p class="text-sm text-brand-muted max-w-[320px] leading-relaxed">
+          Кожен виріб створений вручну, тому потребує дбайливого ставлення.
+        </p>
+      </div>
+
+      <!-- 6 карток правил догляду (2 ряди × 3 колонки на десктопі) -->
+      <div class="mt-10 sm:mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- 01 -->
+        <div class="bg-brand-beige rounded-md p-6 flex items-start gap-4">
+          <span class="text-xs sm:text-sm font-semibold text-brand-red pt-0.5 shrink-0">01</span>
+          <p class="text-sm sm:text-[15px] text-brand-ink leading-relaxed">
+            Не прати, не замочувати та не мочити виріб.
+          </p>
+        </div>
+
+        <!-- 02 -->
+        <div class="bg-brand-beige rounded-md p-6 flex items-start gap-4">
+          <span class="text-xs sm:text-sm font-semibold text-brand-red pt-0.5 shrink-0">02</span>
+          <p class="text-sm sm:text-[15px] text-brand-ink leading-relaxed">
+            Не прасувати китиці та намистини.
+          </p>
+        </div>
+
+        <!-- 03 -->
+        <div class="bg-brand-beige rounded-md p-6 flex items-start gap-4">
+          <span class="text-xs sm:text-sm font-semibold text-brand-red pt-0.5 shrink-0">03</span>
+          <p class="text-sm sm:text-[15px] text-brand-ink leading-relaxed">
+            Зберігати в сухому місці, окремо від інших аксесуарів.
+          </p>
+        </div>
+
+        <!-- 04 -->
+        <div class="bg-brand-beige rounded-md p-6 flex items-start gap-4">
+          <span class="text-xs sm:text-sm font-semibold text-brand-red pt-0.5 shrink-0">04</span>
+          <p class="text-sm sm:text-[15px] text-brand-ink leading-relaxed">
+            У разі локального забруднення обережно протерти м’якою злегка вологою тканиною.
+          </p>
+        </div>
+
+        <!-- 05 -->
+        <div class="bg-brand-beige rounded-md p-6 flex items-start gap-4">
+          <span class="text-xs sm:text-sm font-semibold text-brand-red pt-0.5 shrink-0">05</span>
+          <p class="text-sm sm:text-[15px] text-brand-ink leading-relaxed">
+            Не використовувати відбілювачі та агресивні засоби для чищення.
+          </p>
+        </div>
+
+        <!-- 06 -->
+        <div class="bg-brand-beige rounded-md p-6 flex items-start gap-4">
+          <span class="text-xs sm:text-sm font-semibold text-brand-red pt-0.5 shrink-0">06</span>
+          <p class="text-sm sm:text-[15px] text-brand-ink leading-relaxed">
+            За потреби обережно розчісуйте китиці гребінцем від кінчиків до основи — так вони збережуть форму та охайність.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =====================================================================
+       СЕКЦІЯ 5: ІСТОРІЯ БРЕНДУ (#FAF8F5)
+  ====================================================================== -->
+   <section id="about" class="bg-brand-light text-brand-ink pt-8 sm:pt-12 pb-20 sm:pb-28">
+    <div class="w-full max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Ліва колонка: Текстова історія -->
+        <div class="lg:col-span-6 flex flex-col justify-between">
+          <div>
+            <span class="block text-xs font-medium uppercase tracking-wider text-brand-red">
+              ІСТОРІЯ БРЕНДУ
+            </span>
+            <h2 class="mt-3 font-display font-semibold text-3xl sm:text-4xl lg:text-[44px] leading-[1.12] tracking-tight text-brand-ink">
+              Історія в кожному стібку.<br />
+              Характер у кожній деталі.
+            </h2>
+
+            <div class="mt-6 space-y-4 text-xs sm:text-sm text-brand-muted leading-relaxed max-w-[520px]">
+              <p>
+                Історія TETI VOLOSHKA почалася з моєї розписки з чоловіком. Часу на парну вишиванку бракувало, тож я створила вишитий комірець із орнаментом його сорочки.
+              </p>
+              <p>
+                Саме цей перший виріб став початком власного бренду.
+              </p>
+              <p>
+                Натхненням для подальших робіт стали старовинні рушники моєї бабусі. Я не копіюю орнаменти буквально, а переосмислюю їх: експериментую з композицією, фактурами та деталями.
+              </p>
+              <p>
+                Так з’явилися авторські комірці, пояси й аксесуари, а китиці стали впізнаваним акцентом бренду.
+              </p>
+              <p>
+                За кожним виробом стою я — Тетяна, дизайнерка та майстриня. Від ідеї до останнього стібка все роблю власноруч, щоб зберігати українські традиції вишивки та давати їм нове, сучасне життя у вашому гардеробі.
+              </p>
+            </div>
+          </div>
+
+          <!-- Підпис внизу лівої колонки -->
+          <div class="mt-8 pt-4 flex items-center gap-2.5 text-xs sm:text-sm font-medium text-brand-ink">
+            <svg class="w-4 h-4 text-brand-red shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5c1.6 2.8 1.6 5.6 0 8.5-1.6-2.9-1.6-5.7 0-8.5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 12c2.9-1.6 5.7-1.6 8.5 0-2.8 1.6-5.6 1.6-8.5 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 12c1.6 2.8 1.6 5.6 0 8.5-1.6-2.9-1.6-5.7 0-8.5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 12c-2.9-1.6-5.7-1.6-8.5 0 2.8 1.6 5.6 1.6 8.5 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.3 6.3c3.1.5 5.1 2.5 5.7 5.7-3.2-.6-5.2-2.6-5.7-5.7z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.7 6.3c-.5 3.1-2.5 5.1-5.7 5.7.6-3.2 2.6-5.2 5.7-5.7z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.7 17.7c-3.1-.5-5.1-2.5-5.7-5.7 3.2.6 5.2 2.6 5.7 5.7z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.3 17.7c.5-3.1 2.5-5.1 5.7-5.7-.6 3.2-2.6 5.2-5.7 5.7z" />
+              <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none" />
+            </svg>
+            <span>З любов’ю — у кожній ниточці.</span>
+          </div>
+        </div>
+
+        <!-- Права колонка: Вертикальне фото майстрині з червоними китицями -->
+        <div class="lg:col-span-6">
+          <div class="relative rounded-md overflow-hidden bg-brand-beige aspect-[4/4.3] shadow-sm">
+            <img
+              src="https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943036/vrend.png"
+              alt="Тетяна — дизайнерка та майстриня бренду TETI VOLOSHKA з червоними китицями"
+              onerror="this.src='https://placehold.co/800x860/EFECE6/141414?text=TETI+VOLOSHKA'"
+              class="w-full h-full object-cover object-top"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       СЕКЦІЯ 6: ІНДИВІДУАЛЬНЕ СТВОРЕННЯ ТА ФУТЕР (#0A0A0A)
+  ====================================================================== -->
+  <footer id="contacts" class="bg-brand-dark text-white pt-16 sm:pt-24 pb-10">
+    <div class="w-full max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+      <!-- Верхня частина футера -->
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10">
+        <!-- Ліва колонка: Заклик до дії -->
+        <div class="max-w-[460px]">
+          <span class="block text-xs font-medium uppercase tracking-wider text-brand-red">
+            ІНДИВІДУАЛЬНЕ СТВОРЕННЯ
+          </span>
+          <h2 class="mt-3 font-display font-semibold text-4xl sm:text-5xl lg:text-[50px] leading-[1.08] uppercase text-white">
+            ВАША ІДЕЯ.<br />
+            МОЄ ВТІЛЕННЯ.
+          </h2>
+          <p class="mt-4 text-sm sm:text-[15px] text-brand-grayLight leading-relaxed">
+            Допоможу обрати готовий аксесуар чи створю виразний акцент вручну за вашими параметрами.
+          </p>
+        </div>
+
+        <!-- Права колонка: Контакти, соцмережі та червона кнопка -->
+        <div class="flex flex-col lg:items-end gap-5">
+          <!-- Іконки соцмереж (Instagram, Telegram, Facebook, Email) -->
+          <div class="flex items-center gap-4">
+            <!-- Телефон -->
+            <div class="relative">
+              <button type="button" data-phone-toggle aria-controls="footerPhonePanel" aria-expanded="false" aria-label="Показати номер телефону" class="w-9 h-9 rounded-full bg-brand-red hover:bg-brand-redHover flex items-center justify-center text-white transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.05 5A5 5 0 0 1 19 8.95M15.05 1A9 9 0 0 1 23 8.94M21 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 21 16.92z" />
+                </svg>
+              </button>
+              <div id="footerPhonePanel" data-phone-panel class="modal-animate hidden absolute bottom-full mb-3 left-0 lg:left-auto lg:right-0 z-30 w-max max-w-[86vw] rounded-xl bg-white text-brand-ink shadow-2xl border border-black/5 p-4">
+                <span class="block text-[11px] font-medium uppercase tracking-wider text-brand-muted">Телефон</span>
+                <a href="tel:+380985789846" class="mt-1 block text-lg font-semibold tracking-tight hover:text-brand-red transition">+380 98 578 98 46</a>
+                <div class="mt-3 flex items-center gap-2">
+                  <a href="tel:+380985789846" class="flex-1 text-center bg-brand-red hover:bg-brand-redHover text-white text-xs font-medium px-3.5 py-2.5 rounded-md transition">Зателефонувати</a>
+                  <button type="button" data-copy-phone class="text-xs font-medium px-3.5 py-2.5 rounded-md border border-black/15 hover:bg-brand-beige transition">Копіювати</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/tetivoloshka_uafashion/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-red flex items-center justify-center text-white transition" aria-label="Instagram">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+              </svg>
+            </a>
+
+            <!-- Telegram -->
+            <a href="https://t.me/tevoloshka" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-red flex items-center justify-center text-white transition" aria-label="Telegram">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+              </svg>
+            </a>
+
+            <!-- WhatsApp -->
+            <a href="https://wa.me/380985789846" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-red flex items-center justify-center text-white transition" aria-label="WhatsApp">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88zM20.52 3.45A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.46z"/>
+              </svg>
+            </a>
+
+            <!-- Facebook -->
+            <a href="https://www.facebook.com/teti.voloshka/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-red flex items-center justify-center text-white transition" aria-label="Facebook">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </a>
+
+            <!-- Email -->
+            <a id="emailLink" href="mailto:tetyana.vokoshin@gmail.com" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-red flex items-center justify-center text-white transition" aria-label="Email">
+        
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Червона кнопка "Зв'язатися зі мною" -->
+          <a
+            href="https://www.instagram.com/tetivoloshka_uafashion/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group inline-flex items-center justify-center gap-2.5 bg-brand-red hover:bg-brand-redHover text-white text-xs sm:text-sm font-medium px-6 py-3.5 rounded-md transition"
+          >
+            <span>Зв’язатися зі мною</span>
+            <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8.5M17 7V15.5" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Розділювач -->
+      <div class="mt-14 pt-8 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <a href="#home" class="inline-flex items-center shrink-0">
+  <img
+    src="https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943036/logo.png"
+            alt="TETI VOLOSHKA"
+           class="h-14 w-auto object-contain"
+  />
+</a>
+
+        <!-- Меню у футері -->
+        <nav class="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-xs sm:text-sm text-white/80">
+          <a href="#home" class="hover:text-white transition">Головна</a>
+          <a href="#features" class="hover:text-white transition">Особливості</a>
+          <a href="#catalog" class="hover:text-white transition">Каталог</a>
+          <a href="#care" class="hover:text-white transition">Догляд</a>
+          <a href="#about" class="hover:text-white transition">Про бренд</a>
+          <a href="#contacts" class="hover:text-white transition">Контакти</a>
+        </nav>
+
+        <!-- Кнопка скролу наверх -->
+        <button id="scrollToTopBtn" type="button" class="group w-10 h-10 rounded-full border border-white/20 hover:border-white hover:bg-white/10 flex items-center justify-center text-white transition" aria-label="Повернутися на початок">
+          <svg class="w-4 h-4 transition-transform duration-200 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M6 11l6-6 6 6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- =====================================================================
+       МОДАЛЬНЕ ВІКНО КАРТКИ ТОВАРУ (POP-UP З ГАЛЕРЕЄЮ ФОТО, ЦІНОЮ ТА ЗАМОВЛЕННЯМ В INSTAGRAM)
+  ====================================================================== -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
+    <!-- Фон для закриття по кліку -->
+    <div id="modalBackdrop" class="absolute inset-0"></div>
+
+    <!-- Контент модального вікна -->
+    <div class="modal-animate relative z-10 w-full max-w-[920px] max-h-[92vh] overflow-y-auto bg-brand-light text-brand-ink rounded-xl shadow-2xl border border-black/10">
+      <!-- Кнопка закриття (хрестик) -->
+      <button id="closeModalBtn" type="button" class="absolute top-3.5 right-3.5 z-20 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-brand-ink shadow-md flex items-center justify-center transition" aria-label="Закрити вікно товару">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="grid grid-cols-1 md:grid-cols-12">
+        <!-- Ліва частина: Галерея фотографій товару з прогортуванням -->
+        <div class="md:col-span-6 bg-brand-beige/60 p-4 sm:p-6 flex flex-col justify-between">
+          <div id="modalGalleryTouchArea" class="relative aspect-[4/4.5] w-full rounded-lg overflow-hidden bg-brand-dark/5 select-none">
+            <img
+              id="modalMainImage"
+              src=""
+              alt="Фото виробу"
+              class="w-full h-full object-cover transition-opacity duration-200"
+            />
+
+            <!-- Стрілки перемикання фото -->
+            <button id="modalPrevPhotoBtn" type="button" class="group absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-brand-ink shadow-md flex items-center justify-center transition" aria-label="Попереднє фото">
+              <svg class="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6" />
+              </svg>
+            </button>
+            <button id="modalNextPhotoBtn" type="button" class="group absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-brand-ink shadow-md flex items-center justify-center transition" aria-label="Наступне фото">
+              <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
+
+            <!-- Лічильник фото (напр. 1 / 3) -->
+            <span id="modalPhotoCounter" class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/65 text-white text-[11px] font-medium">
+              1 / 3
+            </span>
+          </div>
+
+          <!-- Мініатюри фотографій знизу -->
+          <div id="modalThumbnails" class="mt-3 flex items-center gap-2.5 overflow-x-auto pb-1">
+            <!-- Генерується через JS -->
+          </div>
+        </div>
+
+        <!-- Права частина: Опис, ціна, примітка та кнопка замовлення -->
+        <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <!-- Код товару -->
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-brand-beige text-xs font-semibold text-brand-red">
+              <span>Код товару:</span>
+              <span id="modalProductCode">#01</span>
+            </div>
+
+            <!-- Назва товару -->
+            <h3 id="modalProductTitle" class="mt-3 font-display font-semibold text-2xl sm:text-[26px] text-brand-ink leading-snug">
+              Асиметричний комірець
+            </h3>
+
+            <!-- Ціна -->
+            <div class="mt-3 flex items-baseline gap-2">
+              <span id="modalProductPrice" class="font-display font-bold text-2xl text-brand-ink">
+                2 800 грн
+              </span>
+            </div>
+
+            <!-- Детальний опис -->
+            <p id="modalProductDescription" class="mt-4 text-sm text-brand-muted leading-relaxed">
+              Авторський асиметричний виріб — сучасне переосмислення української вишивки.
+            </p>
+
+            <!-- Додаткові характеристики -->
+            <div class="mt-5 pt-4 border-t border-black/10 space-y-2 text-xs text-brand-muted">
+              <div class="flex justify-between">
+                <span>Техніка:</span>
+                <span class="font-medium text-brand-ink">Ручна вишивка хрестиком, китиці</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Термін виготовлення:</span>
+                <span class="font-medium text-brand-ink">5–10 робочих днів</span>
+              </div>
+            </div>
+
+            <!-- ОБОВ'ЯЗКОВА ПЛАШКА В КОЖНОМУ ТОВАРІ -->
+            <div class="mt-5 p-3.5 rounded-lg bg-brand-beige border-l-4 border-brand-red flex items-start gap-3">
+              <svg class="w-4 h-4 text-brand-red shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5c1.6 2.8 1.6 5.6 0 8.5-1.6-2.9-1.6-5.7 0-8.5z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 12c2.9-1.6 5.7-1.6 8.5 0-2.8 1.6-5.6 1.6-8.5 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 12c1.6 2.8 1.6 5.6 0 8.5-1.6-2.9-1.6-5.7 0-8.5z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 12c-2.9-1.6-5.7-1.6-8.5 0 2.8 1.6 5.6 1.6 8.5 0z" />
+                <circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none" />
+              </svg>
+              <p class="text-xs font-medium text-brand-ink leading-relaxed">
+                Кожен виріб виготовляється індивідуально під замовлення.
+              </p>
+            </div>
+          </div>
+
+          <!-- Кнопка замовлення в Instagram Direct -->
+          <div class="mt-7 pt-4 border-t border-black/10">
+            <button
+              id="orderInstagramBtn"
+              type="button"
+              class="group w-full py-3.5 px-6 rounded-lg bg-brand-red hover:bg-brand-redHover text-white text-sm font-medium flex items-center justify-center gap-2.5 transition shadow-lg shadow-brand-red/20 active:scale-[0.99]"
+            >
+              <span>Замовити в Instagram</span>
+              <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8.5M17 7V15.5" />
+              </svg>
+            </button>
+            <p class="mt-2.5 text-[11px] text-center text-brand-muted">
+              Текст із кодом та назвою товару автоматично скопіюється для повідомлення в Direct
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =====================================================================
+       СПЛИВАЮЧЕ СПОВІЩЕННЯ (TOAST) ПРО КОПІЮВАННЯ ТЕКСТУ ЗАМОВЛЕННЯ
+  ====================================================================== -->
+  <div id="toastNotification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-2.5 bg-brand-dark text-white px-5 py-3.5 rounded-full shadow-2xl border border-white/15 text-xs sm:text-sm font-medium max-w-[92vw]">
+    <span class="w-2 h-2 rounded-full bg-brand-red shrink-0"></span>
+    <span id="toastText">Текст замовлення скопійовано! Переходимо в Instagram...</span>
+  </div>
+
+
+  <!-- =====================================================================
+       JAVASCRIPT: ДАНІ КАТАЛОГУ (01–18), МОБІЛЬНИЙ СЛАЙДЕР, БУРГЕР ТА МОДАЛКА
+  ====================================================================== -->
+  <script>
+    /**
+     * База всіх 18 виробів TETI VOLOSHKA (01–18).
+     */
+    const INSTAGRAM_USERNAME = 'tetivoloshka_uafashion';
+
+    const PRODUCTS = [
+      {
+        code: '01',
+        name: 'Асиметричний комірець',
+        price: '5 800 грн',
+        shortDesc: 'Авторський асиметричний виріб — сучасне переосмислення української вишивки.',
+        fullDesc: 'Авторський асиметричний комірець з ручною вишивкою в чорно-червоній гамі та довгими шовковистими китицями. Ідеально доповнює базову сукню, сорочку або жакет.',
+        images: [
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943033/001.jpg',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796945377/OGIN.png',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943025/13.jpg',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943025/12.jpg',
+        ]
+      },
+      {
+        code: '02',
+        name: 'Виріб на талію',
+        price: '4 500 грн',
+        shortDesc: 'Виріб оздоблений ручною вишивкою хрестиком.',
+        fullDesc: 'Структурований пояс-корсет на талію з традиційним геометричним орнаментом, вишитим вручну хрестиком, та каскадом червоних китиць.',
+        images: [
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943034/002.png',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943025/21.jpg',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943025/22.jpg',
+        ]
+      },
+      {
+        code: '03',
+        name: 'Асиметричний поясочок',
+        price: '3 500 грн',
+        shortDesc: 'Виріб поєднує ручну вишивку та шнурочки, сплетені вручну й оздоблені китицями.',
+        fullDesc: 'Витончений асиметричний поясочок з ручною вишивкою та плетеними шнурочками різної довжини, кожен з яких завершується пухнастою китицею.',
+        images: [
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943033/003.jpg',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943025/31.png',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943026/32.jpg',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943026/33.jpg',
+
+        ]
+      },
+      {
+        code: '04',
+        name: 'Комірець',
+        price: '4 000 грн',
+        shortDesc: 'Оздоблений ручною вишивкою та шнурочками з китицями.',
+        fullDesc: 'Класичний монохромний комірець із контрастною біло-чорною вишивкою та зав’язками-шнурочками з делікатними китицями.',
+        images: [
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943033/004.jpg',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943026/41.jpg',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943026/42.jpg',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943026/43.jpg',
+
+
+        ]
+      },
+      {
+        code: '05',
+        name: 'Асиметричний комірець',
+        price: '4 500 грн',
+        shortDesc: 'Комірець з асиметричною формою та ручною геометричною вишивкою.',
+        fullDesc: 'Виразний комірець з асиметричним кроєм і чітким геометричним орнаментом, виконаним вручну на щільній натуральній тканині.',
+        images: [
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943034/005.jpg',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943026/51.jpg',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943027/52.jpg',
+        ]
+      },
+      {
+        code: '06',
+        name: 'Комірець',
+        price: '7 000 грн',
+        shortDesc: 'Комірець з контрастною чорно-білою геометричною вишивкою.',
+        fullDesc: 'Сценічний та повсякденний акцентний комірець із контрастною чорно-білою вишивкою та довгими спадаючими нитками з китицями.',
+        images: [
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943034/006.jpg',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943026/61.png',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943026/62.jpg',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943034/63.jpg',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943026/64.jpg',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943027/65.jpg',
+
+
+        ]
+      },
+      {
+        code: '07',
+        name: 'Асиметричний пояс «КАЛИНА»',
+        price: '3 200 грн',
+        shortDesc: 'Пояс оздоблений ручною вишивкою.',
+        fullDesc: 'Асиметричний пояс із рослинно-геометричним орнаментом «Калина», вишитим вручну, та довгими смарагдово-червоними китицями.',
+        images: [
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943036/700.png',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943027/71.png',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943027/72.png'
+        ]
+      },
+      {
+        code: '08',
+        name: 'Виріб на талію',
+        price: '5 800 грн',
+        shortDesc: 'Виріб оздоблений ручною вишивкою хрестиком.',
+        fullDesc: 'Широкий пояс на талію з насиченим червоним орнаментом на чорному полотні та довгими китицями з одного боку.',
+        images: [
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943034/008.jpg',
+
+        ]
+      },
+      {
+        code: '09',
+        name: 'Комірець «КАЛИНА»',
+        price: '3 800 грн',
+        shortDesc: 'Комірець «КАЛИНА» з ручною вишивкою хрестиком та декоративними китицями.',
+        fullDesc: 'Святковий комірець із традиційними гронами калини, вишитими вручну хрестиком, та бахромою з червоних китиць по краю.',
+        images: [
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943034/009.jpg',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943027/91.jpg',
+        ]
+      },
+      {
+        code: '10',
+        name: 'Асиметричний комірець',
+        price: '4 500 грн',
+        shortDesc: 'Комірець з асиметричною формою та ручною геометричною вишивкою.',
+        fullDesc: 'Теплий акцентний комірець із сонячною геометричною вишивкою, який легко поєднується з пальтом, тренчем чи светром.',
+        images: [
+  'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943034/010.jpg',
+  'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943027/101.jpg',
+  'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943027/102.jpg'
+]
+      },
+      {
+        code: '11',
+        name: 'Пояс-акцент з китицями',
+        price: '1 200 грн',
+        shortDesc: 'Пояс-акцент з вишитими елементами ручної роботи.',
+        fullDesc: 'Стильний пояс-акцент у глибокому синьому відтінку з ручною вишивкою та об’ємними плетеними китицями.',
+        images: [
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943035/011.png',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943029/111.png',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943031/112.png',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943034/113.png',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943030/114.png',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943031/115.png',
+        ]
+      },
+      {
+        code: '12',
+        name: 'Манжети',
+        price: '1 800 грн',
+        shortDesc: 'Манжети з ручною вишивкою хрестиком.',
+        fullDesc: 'Парні знімні манжети з тонкою ручною вишивкою хрестиком. Миттєво перетворюють базову сорочку чи піджак на дизайнерський образ.',
+        images: [
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943035/012.jpg',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943030/121.jpg',
+        ]
+      },
+      {
+        code: '13',
+        name: 'Комплект «НАМИСТИНКА»',
+        price: '8 500 грн',
+        shortDesc: 'Комірець з асиметричною формою та ручною геометричною вишивкою.',
+        fullDesc: 'Ексклюзивний комплект із комірця та пояса з яскравим орнаментом та двоколірними червоно-синіми китицями.',
+        images: [
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943036/013.jpg',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943030/131.jpg',
+        ]
+      },
+      {
+        code: '14',
+        name: 'Нашийна прикраса',
+        price: '2 000 грн',
+        shortDesc: 'Прикраса оздоблена ручною вишивкою в червоно-зеленій гамі.',
+        fullDesc: 'Чокер-прикраса з ручною вишивкою у традиційній червоно-зеленій палітрі та густою бахромою з китиць.',
+        images: [
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943035/014.jpg',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943031/141.jpg',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943031/142.jpg'
+
+        ]
+      },
+      {
+        code: '15',
+        name: 'Комірець',
+        price: '8 200 грн',
+        shortDesc: 'Виріб повністю виконаний вручну та зав’язується на шнурочки з китицями.',
+        fullDesc: 'Ніжний комірець із делікатною вишивкою та подовженими шнурочками, прикрашеними охайними китицями.',
+        images: [
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943035/015.jpg',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943031/151.jpg',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943032/152.jpg',
+        ]
+      },
+      {
+        code: '16',
+        name: 'Комірець',
+        price: '7 000 грн',
+        shortDesc: 'Виріб повністю виконаний вручну та зав’язується на шнурочки з китицями.',
+        fullDesc: 'Контрастний комірець із ручною вишивкою та плетеними зав’язками, створений за мотивами старовинних рушників.',
+        images: [
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943035/016.jpg',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943032/161.jpg',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943032/162.jpg',
+        ]
+      },
+      {
+        code: '17',
+        name: 'Нашийна прикраса',
+        price: '3 000 грн',
+        shortDesc: 'Вишита вручну геометричним узором та доповнена шнурочками з китицями.',
+        fullDesc: 'Ефектна нашийна прикраса-гривна з ручним геометричним узором та довгими спадаючими нитками з кольоровими китицями.',
+        images: [
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943035/017.jpg',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943032/171.jpg',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943032/172.jpg',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943032/173.jpg',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943032/174.jpg',
+        ]
+      },
+      {
+        code: '18',
+        name: 'Комірець «НІЖНІСТЬ»',
+        price: '4 500 грн',
+        shortDesc: 'Натхненний вишивкою старовинного рушника.',
+        fullDesc: 'Авторський комірець «Ніжність» у пастельно-рожевих та чорних тонах, натхненний вишивкою старовинного сімейного рушника, з пухнастими рожевими китицями.',
+        images: [
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943035/018.jpg',
+          'https://res.cloudinary.com/zcbdwgkx/image/upload/v1796943033/181.jpg',
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       1. РЕНДЕР КАТАЛОГУ:
+          - На десктопі (>= 768px): 3 колонки × 6 рядів (усі 18 товарів).
+          - На мобільному (< 768px): 3 горизонтальні слайди (snap-start),
+            де кожен слайд має сітку з 2 колонок × 3 рядки (по 6 товарів на екран).
+    ====================================================================== */
+    const catalogGrid = document.getElementById('catalogGrid');
+
+    function createProductCardHTML(product) {
+      return `
+        <article
+          data-product-code="${product.code}"
+          class="product-card group cursor-pointer flex flex-col"
+          tabindex="0"
+          role="button"
+          aria-label="Відкрити товар ${product.name}, код ${product.code}"
+        >
+          <div class="relative aspect-square w-full rounded-md overflow-hidden bg-brand-beige">
+            <img
+              src="${product.images[0]}"
+              alt="${product.name}"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/600x600/EFECE6/141414?text=${encodeURIComponent(product.name)}'"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300"></div>
+          </div>
+
+          <div class="mt-3 flex items-baseline justify-between gap-2">
+            <h3 class="font-sans font-semibold text-[13px] sm:text-sm text-brand-ink group-hover:text-brand-red transition-colors line-clamp-1">
+              ${product.name}
+            </h3>
+            <span class="text-[11px] sm:text-xs font-medium text-brand-muted shrink-0">
+              ${product.code}
+            </span>
+          </div>
+
+          <p class="mt-1 text-xs sm:text-[13px] text-brand-muted leading-relaxed line-clamp-2">
+            ${product.shortDesc}
+          </p>
+        </article>
+      `;
+    }
+
+    function renderCatalog() {
+      const isMobile = window.innerWidth < 768;
+
+      if (isMobile) {
+        // Розбиваємо 18 товарів на 3 слайди по 6 товарів (2 колонки × 3 рядки)
+        const chunkSize = 6;
+        let slidesHTML = '';
+
+        for (let i = 0; i < PRODUCTS.length; i += chunkSize) {
+          const chunk = PRODUCTS.slice(i, i + chunkSize);
+          slidesHTML += `
+            <div class="w-full shrink-0 snap-start grid grid-cols-2 gap-x-3.5 gap-y-6">
+              ${chunk.map(createProductCardHTML).join('')}
+            </div>
+          `;
+        }
+        catalogGrid.innerHTML = slidesHTML;
+      } else {
+        // На десктопі всі 18 карток ідуть прямо у CSS Grid (3 колонки × 6 рядів)
+        catalogGrid.innerHTML = PRODUCTS.map(createProductCardHTML).join('');
+      }
+    }
+
+    renderCatalog();
+
+    // Перемальовуємо структуру каталогу лише при переході через брейкпоінт 768px
+    let lastWasMobile = window.innerWidth < 768;
+    window.addEventListener('resize', () => {
+      const nowMobile = window.innerWidth < 768;
+      if (nowMobile !== lastWasMobile) {
+        lastWasMobile = nowMobile;
+        renderCatalog();
+        updateCatalogSliderUI();
+      }
+    });
+
+    /* =====================================================================
+       2. КЕРУВАННЯ МОБІЛЬНИМ СЛАЙДЕРОМ КАТАЛОГУ (КНОПКИ ←/→ ТА ІНДИКАТОРИ)
+    ====================================================================== */
+    const catalogPrevBtn = document.getElementById('catalogPrevBtn');
+    const catalogNextBtn = document.getElementById('catalogNextBtn');
+    const catalogDots = document.querySelectorAll('.catalog-dot');
+
+    function getCurrentCatalogSlide() {
+      if (!catalogGrid.clientWidth) return 0;
+      return Math.round(catalogGrid.scrollLeft / catalogGrid.clientWidth);
+    }
+
+    function goToCatalogSlide(index) {
+      const clamped = Math.max(0, Math.min(2, index));
+      catalogGrid.scrollTo({
+        left: clamped * catalogGrid.clientWidth,
+        behavior: 'smooth'
+      });
+    }
+
+    function updateCatalogSliderUI() {
+      const activeSlide = getCurrentCatalogSlide();
+      catalogDots.forEach((dot, idx) => {
+        if (idx === activeSlide) {
+          dot.classList.remove('w-2', 'bg-black/20');
+          dot.classList.add('w-6', 'bg-brand-red');
+        } else {
+          dot.classList.remove('w-6', 'bg-brand-red');
+          dot.classList.add('w-2', 'bg-black/20');
+        }
+      });
+      if (catalogPrevBtn) catalogPrevBtn.disabled = activeSlide === 0;
+      if (catalogNextBtn) catalogNextBtn.disabled = activeSlide === 2;
+    }
+
+    if (catalogPrevBtn && catalogNextBtn) {
+      catalogPrevBtn.addEventListener('click', () => {
+        goToCatalogSlide(getCurrentCatalogSlide() - 1);
+      });
+      catalogNextBtn.addEventListener('click', () => {
+        goToCatalogSlide(getCurrentCatalogSlide() + 1);
+      });
+    }
+
+    catalogDots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        const slideIdx = Number(dot.dataset.slide);
+        goToCatalogSlide(slideIdx);
+      });
+    });
+
+    catalogGrid.addEventListener('scroll', () => {
+      window.requestAnimationFrame(updateCatalogSliderUI);
+    });
+    updateCatalogSliderUI();
+
+
+    /* =====================================================================
+       3. МОБІЛЬНЕ БУРГЕР-МЕНЮ (ВИЇЖДЖАЄ З ЛІВОЇ ЧАСТИНИ ЕКРАНА)
+    ====================================================================== */
+    const openMobileMenuBtn = document.getElementById('openMobileMenuBtn');
+    const closeMobileMenuBtn = document.getElementById('closeMobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    function openMobileMenu() {
+      mobileDrawer.classList.remove('-translate-x-full');
+      mobileDrawer.classList.add('translate-x-0');
+      mobileMenuOverlay.classList.remove('opacity-0', 'pointer-events-none');
+      mobileMenuOverlay.classList.add('opacity-100');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileMenu() {
+      mobileDrawer.classList.remove('translate-x-0');
+      mobileDrawer.classList.add('-translate-x-full');
+      mobileMenuOverlay.classList.remove('opacity-100');
+      mobileMenuOverlay.classList.add('opacity-0', 'pointer-events-none');
+      document.body.style.overflow = '';
+    }
+
+    openMobileMenuBtn.addEventListener('click', openMobileMenu);
+    closeMobileMenuBtn.addEventListener('click', closeMobileMenu);
+    mobileMenuOverlay.addEventListener('click', closeMobileMenu);
+    mobileNavLinks.forEach(link => link.addEventListener('click', closeMobileMenu));
+
+
+    /* =====================================================================
+       4. МОДАЛЬНЕ ВІКНО ТОВАРУ + ПРОГОРТУВАННЯ ФОТО + ЗАМОВЛЕННЯ В INSTAGRAM
+    ====================================================================== */
+    const productModal = document.getElementById('productModal');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    const modalMainImage = document.getElementById('modalMainImage');
+    const modalThumbnails = document.getElementById('modalThumbnails');
+    const modalPhotoCounter = document.getElementById('modalPhotoCounter');
+    const modalPrevPhotoBtn = document.getElementById('modalPrevPhotoBtn');
+    const modalNextPhotoBtn = document.getElementById('modalNextPhotoBtn');
+    const modalGalleryTouchArea = document.getElementById('modalGalleryTouchArea');
+
+    const modalProductCode = document.getElementById('modalProductCode');
+    const modalProductTitle = document.getElementById('modalProductTitle');
+    const modalProductPrice = document.getElementById('modalProductPrice');
+    const modalProductDescription = document.getElementById('modalProductDescription');
+    const orderInstagramBtn = document.getElementById('orderInstagramBtn');
+
+    const toastNotification = document.getElementById('toastNotification');
+    const toastText = document.getElementById('toastText');
+
+    let activeProduct = null;
+    let activePhotoIndex = 0;
+    let toastTimeout = null;
+
+    function showToast(message) {
+      toastText.textContent = message;
+      toastNotification.classList.remove('hidden');
+      toastNotification.classList.add('flex', 'toast-animate');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastNotification.classList.add('hidden');
+        toastNotification.classList.remove('flex', 'toast-animate');
+      }, 4200);
+    }
+
+    function updateModalGallery() {
+      if (!activeProduct) return;
+      const photos = activeProduct.images;
+      const total = photos.length;
+
+      modalMainImage.src = photos[activePhotoIndex];
+      modalMainImage.alt = `${activeProduct.name} — фото ${activePhotoIndex + 1}`;
+      modalPhotoCounter.textContent = `${activePhotoIndex + 1} / ${total}`;
+
+      // Приховуємо стрілки, якщо фото лише одне
+      modalPrevPhotoBtn.style.display = total > 1 ? 'flex' : 'none';
+      modalNextPhotoBtn.style.display = total > 1 ? 'flex' : 'none';
+
+      // Рендер мініатюр
+      modalThumbnails.innerHTML = photos.map((imgSrc, idx) => `
+        <button
+          type="button"
+          data-photo-idx="${idx}"
+          class="modal-thumb w-14 h-14 rounded-md overflow-hidden border-2 shrink-0 transition ${
+            idx === activePhotoIndex ? 'border-brand-red opacity-100' : 'border-transparent opacity-60 hover:opacity-100'
+          }"
+          aria-label="Фото ${idx + 1}"
+        >
+          <img src="${imgSrc}" alt="" class="w-full h-full object-cover" />
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.modal-thumb').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activePhotoIndex = Number(btn.dataset.photoIdx);
+          updateModalGallery();
+        });
+      });
+    }
+
+    function openProductModal(productCode) {
+      const product = PRODUCTS.find(p => p.code === productCode);
+      if (!product) return;
+
+      activeProduct = product;
+      activePhotoIndex = 0;
+
+      modalProductCode.textContent = `#${product.code}`;
+      modalProductTitle.textContent = product.name;
+      modalProductPrice.textContent = product.price;
+      modalProductDescription.textContent = product.fullDesc;
+
+      updateModalGallery();
+
+      productModal.classList.remove('hidden');
+      productModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProductModal() {
+      productModal.classList.add('hidden');
+      productModal.classList.remove('flex');
+      document.body.style.overflow = '';
+      activeProduct = null;
+    }
+
+    // Делегування кліку по картках товарів у каталозі
+    catalogGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('.product-card');
+      if (card) {
+        openProductModal(card.dataset.productCode);
+      }
+    });
+
+    // Підтримка відкриття з клавіатури (Enter / Space)
+    catalogGrid.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const card = e.target.closest('.product-card');
+        if (card) {
+          e.preventDefault();
+          openProductModal(card.dataset.productCode);
+        }
+      }
+    });
+
+    // Перемикання фото в модалці кнопками
+    modalPrevPhotoBtn.addEventListener('click', () => {
+      if (!activeProduct) return;
+      const total = activeProduct.images.length;
+      activePhotoIndex = (activePhotoIndex - 1 + total) % total;
+      updateModalGallery();
+    });
+
+    modalNextPhotoBtn.addEventListener('click', () => {
+      if (!activeProduct) return;
+      const total = activeProduct.images.length;
+      activePhotoIndex = (activePhotoIndex + 1) % total;
+      updateModalGallery();
+    });
+
+    // Свайп пальцем по фото в модалці для мобільних пристроїв
+    let touchStartX = 0;
+    modalGalleryTouchArea.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    modalGalleryTouchArea.addEventListener('touchend', (e) => {
+      if (!activeProduct || activeProduct.images.length <= 1) return;
+      const touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+
+      if (Math.abs(diff) > 40) {
+        const total = activeProduct.images.length;
+        if (diff > 0) {
+          activePhotoIndex = (activePhotoIndex + 1) % total;
+        } else {
+          activePhotoIndex = (activePhotoIndex - 1 + total) % total;
+        }
+        updateModalGallery();
+      }
+    }, { passive: true });
+
+    // Закриття модального вікна
+    closeModalBtn.addEventListener('click', closeProductModal);
+    modalBackdrop.addEventListener('click', closeProductModal);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!productModal.classList.contains('hidden')) closeProductModal();
+        if (mobileDrawer.classList.contains('translate-x-0')) closeMobileMenu();
+      }
+    });
+
+    // Кнопка "Замовити в Instagram": копіює текст замовлення та відкриває чат Instagram Direct
+    // (на телефоні — у додатку Instagram, на комп'ютері — у веб-версії).
+    // Instagram не дозволяє підставляти текст у чат через посилання, тому текст копіюється
+    // в буфер обміну — залишається лише вставити його в повідомлення.
+    orderInstagramBtn.addEventListener('click', () => {
+      if (!activeProduct) return;
+
+      const orderMessage = `Доброго дня! Хочу замовити виріб: ${activeProduct.name} (Код: #${activeProduct.code}).`;
+      const igDirectUrl = `https://ig.me/m/${INSTAGRAM_USERNAME}?text=${encodeURIComponent(orderMessage)}`;
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+      const copyFallback = () => {
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = orderMessage;
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+        } catch (err) {
+          console.warn('Не вдалося скопіювати текст:', err);
+        }
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(orderMessage).catch(copyFallback);
+      } else {
+        copyFallback();
+      }
+
+      showToast(`Текст замовлення скопійовано — вставте його в чат Instagram`);
+
+      if (isMobile) {
+        // На телефоні відкриваємо в тій самій вкладці — так спрацьовує додаток Instagram
+        setTimeout(() => { window.location.href = igDirectUrl; }, 600);
+      } else {
+        // Відкриваємо вкладку одразу (до таймера), щоб браузер не заблокував спливаюче вікно
+        const win = window.open(igDirectUrl, '_blank', 'noopener,noreferrer');
+        if (!win) window.location.href = igDirectUrl;
+      }
+    });
+
+    // Email: на комп'ютері відкриває Gmail у браузері, на телефоні — поштовий додаток (mailto)
+    (function initEmailLink() {
+      const emailLink = document.getElementById('emailLink');
+      if (!emailLink) return;
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      if (isMobile) return; // mailto відкриє Gmail або інший встановлений поштовий додаток
+      const to = 'tetyana.vokoshin@gmail.com';
+      emailLink.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}`;
+      emailLink.target = '_blank';
+      emailLink.rel = 'noopener noreferrer';
+    })();
+
+    /* =====================================================================
+       4a. ТЕЛЕФОН: ІКОНКА, ЩО РОЗКРИВАЄ НОМЕР (+ КОПІЮВАННЯ)
+    ====================================================================== */
+    (function initPhoneReveal() {
+      const PHONE = '+380985789846';
+      const toggles = document.querySelectorAll('[data-phone-toggle]');
+
+      const panelOf = (btn) => document.getElementById(btn.getAttribute('aria-controls'));
+      const closeAll = (except, includeInline) => {
+        toggles.forEach((btn) => {
+          const panel = panelOf(btn);
+          if (!panel || btn === except) return;
+          if (panel.hasAttribute('data-phone-inline') && !includeInline) return;
+          panel.classList.add('hidden');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      };
+
+      toggles.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const panel = panelOf(btn);
+          if (!panel) return;
+          const willOpen = panel.classList.contains('hidden');
+          closeAll(btn, true);
+          panel.classList.toggle('hidden', !willOpen);
+          btn.setAttribute('aria-expanded', String(willOpen));
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('[data-phone-panel]')) closeAll(null, false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAll(null, true);
+      });
+
+      document.querySelectorAll('[data-copy-phone]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          try {
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(PHONE);
+            } else {
+              const t = document.createElement('textarea');
+              t.value = PHONE;
+              t.style.position = 'fixed';
+              t.style.opacity = '0';
+              document.body.appendChild(t);
+              t.select();
+              document.execCommand('copy');
+              document.body.removeChild(t);
+            }
+            showToast('Номер телефону скопійовано');
+          } catch (err) {
+            showToast(PHONE);
+          }
+        });
+      });
+    })();
+
+    /* =====================================================================
+       5. КНОПКА ПЛАВНОГО СКРОЛУ НА ПОЧАТОК У ФУТЕРІ
+    ====================================================================== */
+    document.getElementById('scrollToTopBtn').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
